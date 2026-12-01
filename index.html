@@ -119,6 +119,57 @@
     </section>
   </main>
 
+
+  <!-- FORMULARIO: ¿qué juego quieres que me pase? -->
+  <button class="vote-fab" id="vote-open" type="button" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4.8 6.4l-.9 3A3 3 0 0 1 15.2 17l-.5-1h-5.4l-.5 1a3 3 0 0 1-5.7-.6l-.9-3A5 5 0 0 1 7 7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 10v4M6 12h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13" r="1" fill="currentColor"/></svg>
+    <span>Elige mi próximo juego</span>
+  </button>
+
+  <dialog class="vote" id="vote" aria-labelledby="vote-title">
+    <div class="vote-card">
+      <button class="vote-x" id="vote-close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+
+      <form id="vote-form" novalidate>
+        <p class="vote-eyebrow"><i></i>Tú decides</p>
+        <h2 id="vote-title">¿Qué juego quieres<br>que me pase?</h2>
+        <p class="vote-lead">Elige uno de la lista o propón el tuyo. Leeré todas las propuestas.</p>
+
+        <fieldset class="vote-games">
+          <legend class="sr-only">Juego</legend>
+          <div class="chips" id="vote-chips"></div>
+          <div class="vote-other" id="vote-other" hidden>
+            <label class="sr-only" for="vote-otro">Nombre del juego</label>
+            <input id="vote-otro" name="otro" type="text" maxlength="60" placeholder="¿Cuál es el juego?" autocomplete="off">
+          </div>
+        </fieldset>
+
+        <div class="vote-row">
+          <div class="field">
+            <input id="vote-nombre" name="nombre" type="text" maxlength="40" placeholder=" " autocomplete="nickname">
+            <label for="vote-nombre">Tu nombre o usuario <em>(opcional)</em></label>
+          </div>
+        </div>
+        <div class="field">
+          <textarea id="vote-msg" name="mensaje" rows="3" maxlength="240" placeholder=" "></textarea>
+          <label for="vote-msg">¿Por qué ese juego? <em>(opcional)</em></label>
+        </div>
+
+        <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="vote-error" id="vote-error" role="alert" hidden></p>
+
+        <button class="vote-send" id="vote-send" type="submit"><span>Enviar propuesta</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </form>
+
+      <div class="vote-done" id="vote-done" hidden>
+        <div class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>¡Propuesta enviada!</h3>
+        <p id="vote-done-text">Gracias, la tendré en cuenta.</p>
+        <button class="vote-again" id="vote-again" type="button">Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
   <footer>Peereira7 © <span id="year"></span></footer>
   <script src="assets/js/script.js?v=24"></script>
 </body>
